@@ -34,12 +34,16 @@
 
 | 参考 | 网站 | GitHub | 借鉴方向 |
 |---|---|---|---|
-| Yash | https://yashb.xyz/ | 未确认 | 用户指定的互动趣味参考；不复刻视觉 |
+| Yash | https://yashb.xyz/ | 未确认 | 用户指定的互动趣味参考；搜索工具未能直接读取站点，不复刻视觉 |
 | React Bits Portfolio | https://rbp-portfolio.vercel.app/ | https://github.com/DavidHDev/rbp-portfolio | 黑白克制、流体 shader、磁吸交互、项目卡片、胶囊导航 |
 | Hamish Williams | https://hamishw.com/ | https://github.com/HamishMW/portfolio | 设计师+开发者表达、项目叙事、原型与动效 |
-| Arsalan Kaleem | https://arsalankaleem.github.io/portfolio/ | https://github.com/ArsalanKaleem/portfolio | 大字排版、项目叠层滚动、磁吸鼠标、双主题 |
+| Arsalan Kaleem | https://arsalankaleem.github.io/portfolio/ | https://github.com/ArsalanKaleem/portfolio | 大字排版、项目叠层滚动、磁吸鼠标、双主题（站点直访尚未验证） |
 | wwew.tech | https://wwew.tech/ | https://github.com/wwewtech/wwew.tech | 全息材质、光泽文字、流体鼠标、双语实现（站点直访尚未验证） |
 | Naresh Khatri | https://nareshkhatri.dev/ | https://github.com/Naresh-Khatri/3d-portfolio | 可玩式技能展示、3D 键盘、细节彩蛋 |
-| Aditya Sai | https://aditya-sai.vercel.app/ | https://github.com/Aditya-Sai-19/PERSONAL-PORTFOLIO | 玻璃导航与 AI 产品型科技氛围（站点直访尚未验证） |
+| Aditya Sai | https://aditya-sai.vercel.app/ | https://github.com/Aditya-Sai-19/PERSONAL-PORTFOLIO | 玻璃导航与 AI 产品型科技氛围 |
 
 仅提炼构图、动态层级、动效原理与交互结构；不照搬专有视觉、文案、模型、图片或品牌识别。候选来自 GitHub README 及站点公开信息，具体观感由 Camille 实际打开筛选。后续将确认的参考明确分为「整体风格」「交互」「案例展示」。建议做一个原创可玩性模块（例如光学玻璃物体受鼠标影响，或关于我中的可拖动技能组件），但仅作为增强，不阻挡阅读和移动端体验，不强制加载、不自动播放音频。WebGL 如采用应延迟加载并支持静态回退；首页允许精致交互，不堆砌动画。
+
+### 补充：交互设计细节参考
+- Rauno Freiberg — https://rauno.me/ ，GitHub 个人主页 https://github.com/raunofreiberg 。借鉴精细微交互、克制留白，以及对交互设计能力的呈现。
+- Emil Kowalski — https://emilkowal.ski/ ，参考其 https://emilkowal.ski/ 的动效文章及 https://animations.dev/ 的交互思路；不强制增加动效。以上为设计工程师的公开网站，非完整源码模板。
