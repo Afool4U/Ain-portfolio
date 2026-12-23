@@ -9,3 +9,11 @@ coverage/
 *.log
 .DS_Store
 private/
+
+next-env.d.ts
+*.tsbuildinfo
+playwright-report/
+test-results/
+*.html
+*.zip
+core.[0-9]*
