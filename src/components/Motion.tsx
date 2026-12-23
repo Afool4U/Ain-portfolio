@@ -7,6 +7,25 @@ export default function Motion() {
   useEffect(() => {
     const cursor = ring.current!;
     const hero = document.querySelector<HTMLElement>(".hero")!;
+    const words = Array.from(
+      hero.querySelectorAll<HTMLElement>(".salute, .signature"),
+    );
+    function illuminate(x: number, y: number) {
+      for (const word of words) {
+        const rect = word.getBoundingClientRect();
+        const edge = rect.height * 0.16;
+        const near =
+          x >= rect.left - edge &&
+          x <= rect.right + edge &&
+          y >= rect.top - edge &&
+          y <= rect.bottom + edge;
+        word.toggleAttribute("data-lit", near);
+        if (near) {
+          word.style.setProperty("--spot-x", x - rect.left + "px");
+          word.style.setProperty("--spot-y", y - rect.top + "px");
+        }
+      }
+    }
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const pointer = matchMedia("(hover: hover) and (pointer: fine)");
     let frame = 0,
@@ -22,6 +41,7 @@ export default function Motion() {
       cancelAnimationFrame(frame);
       point = null;
       cursor.hidden = true;
+      for (const word of words) word.removeAttribute("data-lit");
       release();
     }
     function sync() {
@@ -37,7 +57,7 @@ export default function Motion() {
         reduced.matches ||
         document.hidden
       )
-        return;
+        return hide();
       point = { x: e.clientX, y: e.clientY };
       update();
     }
@@ -67,7 +87,8 @@ export default function Motion() {
           x -= mx;
           y -= my;
         }
-        if (visible && !hero.querySelector("[data-paused=true]")) {
+        if (visible) {
+          illuminate(point.x, point.y);
           hero.style.setProperty(
             "--px",
             (point.x / innerWidth - 0.5) * 38 + "px",
@@ -115,6 +136,7 @@ export default function Motion() {
     document.documentElement.addEventListener("pointerleave", hide);
     window.addEventListener("blur", hide);
     window.addEventListener("scroll", update);
+    window.addEventListener("resize", hide);
     document.addEventListener("keydown", hide);
     reduced.addEventListener("change", sync);
     pointer.addEventListener("change", sync);
@@ -128,6 +150,7 @@ export default function Motion() {
       document.documentElement.removeEventListener("pointerleave", hide);
       window.removeEventListener("blur", hide);
       window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", hide);
       document.removeEventListener("keydown", hide);
       reduced.removeEventListener("change", sync);
       pointer.removeEventListener("change", sync);

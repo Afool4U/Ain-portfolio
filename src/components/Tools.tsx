@@ -1,8 +1,4 @@
-"use client";
-
-import { useState } from "react";
 import { copy, tools, type Locale } from "@/content/portfolio";
-import { Icon } from "./Icon";
 
 const marks = {
   Figma: (
@@ -55,10 +51,9 @@ const marks = {
 };
 
 export default function Tools({ locale }: { locale: Locale }) {
-  const [paused, setPaused] = useState(false);
   const t = copy[locale];
   return (
-    <div className="skills" data-paused={paused}>
+    <div className="skills">
       <ul aria-label={t.tools}>
         {tools.map((name) => (
           <li key={name} className="tool" aria-label={name}>
@@ -78,13 +73,6 @@ export default function Tools({ locale }: { locale: Locale }) {
           </li>
         ))}
       </ul>
-      <button
-        className="pause"
-        onClick={() => setPaused(!paused)}
-        aria-label={paused ? t.play : t.pause}
-      >
-        <Icon name={paused ? "play" : "pause"} size={19} />
-      </button>
     </div>
   );
 }

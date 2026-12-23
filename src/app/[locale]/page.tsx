@@ -32,7 +32,7 @@ function Liquid({
 export default async function Home({ params }: Route) {
   const { locale } = await params;
   const t = copy[locale];
-  const zh = locale === "zh";
+
   return (
     <>
       <Welcome locale={locale} />
@@ -40,16 +40,13 @@ export default async function Home({ params }: Route) {
       <section className="hero">
         <Flow />
         <div className="hero-copy wrap">
-          <h1 tabIndex={-1}>
-            {zh ? (
-              <>
-                Hi<span className="comma">，</span>
-                <span className="han">我是</span> Ain
-                <span className="period">。</span>
-              </>
-            ) : (
-              <>Hi, I’m Ain.</>
-            )}
+          <h1 tabIndex={-1} lang="en" aria-label="Hi, I’m Ain.">
+            <span className="salute">Hi, I’m</span>{" "}
+            <span className="signature">
+              <span className="pigment">Ain</span>
+              <span className="refraction" aria-hidden="true" data-word="Ain" />
+            </span>
+            .
           </h1>
           <p>{t.intro}</p>
           <div className="actions">
@@ -61,9 +58,20 @@ export default async function Home({ params }: Route) {
             </Link>
           </div>
         </div>
-        <a className="scroll" href="#work" aria-label={t.view}>
-          <Icon name="down" size={19} />
-          SCROLL
+        <a className="descent" href="#screenpaper" aria-label={t.firstProject}>
+          <svg aria-hidden="true" viewBox="0 0 44 44">
+            {[5, 11, 17, 23, 29, 35, 41].map((y, i) => (
+              <g key={y} style={{ animationDelay: i * 0.14 + "s" }}>
+                <circle cx="22" cy={y} r="2.05" />
+                {i >= 3 && i < 6 && (
+                  <>
+                    <circle cx={22 - (6 - i) * 6} cy={y} r="2.05" />
+                    <circle cx={22 + (6 - i) * 6} cy={y} r="2.05" />
+                  </>
+                )}
+              </g>
+            ))}
+          </svg>
         </a>
         <Tools locale={locale} />
       </section>

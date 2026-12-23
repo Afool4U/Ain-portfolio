@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { copy, siteName, type Locale } from "@/content/portfolio";
+import { copy, type Locale } from "@/content/portfolio";
 import { Icon } from "./Icon";
 
 export default function Header({ locale }: { locale: Locale }) {
@@ -59,7 +59,7 @@ export default function Header({ locale }: { locale: Locale }) {
         <b>
           Ain<span>.</span>
         </b>
-        <span>{siteName}</span>
+        <span lang="en">{t.brand}</span>
       </Link>
       <div className="switches">
         <a

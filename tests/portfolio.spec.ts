@@ -20,17 +20,13 @@ test("first visit, theme and locale preferences", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
-test("pause, keyboard navigation and return to the selected project", async ({
+test("arrow, keyboard navigation and return to the selected project", async ({
   page,
 }) => {
   await page.goto("/zh/");
   await page.getByRole("button", { name: "跳过开场" }).click();
-  await page.getByRole("button", { name: "暂停动效" }).click();
-  await expect(page.locator(".float").first()).toHaveCSS(
-    "animation-play-state",
-    "paused",
-  );
-  const link = page.locator(".liquid").first();
+  const link = page.locator(".descent");
+  await expect(link).toHaveAttribute("href", "#screenpaper");
   await link.focus();
   await link.press("Enter");
   await expect(page.locator("#screenpaper")).toBeInViewport();
@@ -57,9 +53,26 @@ for (const width of [360, 768, 1440]) {
       await expect(page.locator(".feature")).toHaveCount(3);
       await expect(page.locator(".tool[aria-label]")).toHaveCount(7);
       await expect(page.locator(".cursor")).toBeHidden();
-      await expect(page.locator(".pause")).toBeHidden();
+      await expect(page.locator(".descent g").first()).toHaveCSS(
+        "animation-name",
+        "none",
+      );
+      await expect(page.locator(".descent")).toBeVisible();
+      await expect(page.locator(".brand")).toContainText(
+        locale === "zh" ? "ZHANG Xueying" : "Camille Zhang",
+      );
+      await expect(page.locator("h1")).toHaveAccessibleName("Hi, I’m Ain.");
+      await expect(page.locator("h1")).toHaveText("Hi, I’m Ain.");
       await expect(page.locator(".lab a")).toHaveCount(2);
       await page.evaluate(() => document.fonts.ready);
+      const title = await page.locator("h1").evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const { left, right } = range.getBoundingClientRect();
+        return { left, right };
+      });
+      expect(title.left).toBeGreaterThan(0);
+      expect(title.right).toBeLessThan(width);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBe(width);
@@ -111,4 +124,29 @@ test("dark fill and contextual cursor", async ({ page }) => {
   await expect(page.locator(".cursor")).toHaveText("VIEW");
   await page.locator("#zhihu").hover();
   await expect(page.locator(".cursor")).toHaveText("OPEN");
+});
+
+test("glass follows the mouse and respects reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/zh/");
+  await page.getByRole("button", { name: "跳过开场" }).click();
+  const word = page.locator(".signature");
+  const greeting = page.locator(".salute");
+  const aperture = () =>
+    word.evaluate((el) =>
+      parseFloat(getComputedStyle(el).getPropertyValue("--aperture")),
+    );
+  await word.hover();
+  await expect.poll(aperture).toBeGreaterThan(0);
+  await expect(greeting).not.toHaveAttribute("data-lit");
+  await greeting.hover();
+  await expect(greeting).toHaveAttribute("data-lit");
+  await expect.poll(aperture).toBe(0);
+  await word.hover();
+  await expect.poll(aperture).toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(aperture).toBe(0);
+  await expect(word).not.toHaveAttribute("data-lit");
+  await expect(page.locator(".pigment")).toHaveCSS("mask-image", "none");
 });

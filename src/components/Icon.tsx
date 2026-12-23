@@ -8,8 +8,6 @@ const icons = {
   sun: "M17 12a5 5 0 1 0-10 0 5 5 0 0 0 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M20 4l-1.6 1.6M5.6 18.4 4 20",
   globe:
     "M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M3 12h18M12 2.5c-5.5 5-5.5 14 0 19 5.5-5 5.5-14 0-19Z",
-  pause: "M9 6v12m6-12v12",
-  play: "m8 6 9 6-9 6Z",
   menu: "M2 8h20M2 16h20",
   close: "m5 5 14 14M19 5 5 19",
 };
@@ -27,7 +25,7 @@ export function Icon({
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={name === "pause" ? 2.8 : 1.7}
+      strokeWidth={1.7}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

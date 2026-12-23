@@ -105,8 +105,6 @@
 
 .hero {
   --ease: cubic-bezier(0.17, 0.82, 0.16, 1);
-  --edge: max(6.5vw, (100vw - 1240px)/2);
-  --dock: clamp(76px, 13svh, 150px);
   --tile: clamp(62px, 5.7vw, 96px);
   position: relative;
   isolation: isolate;
@@ -115,45 +113,17 @@
   overflow: hidden;
   margin-top: calc(-1 * var(--head));
   min-height: 100svh;
-  padding: calc(var(--head) + 48px) 0 calc(var(--dock) + var(--tile) + 84px);
+  padding: var(--head) 0 clamp(46px, 6.6svh, 90px);
+  grid-template-rows: minmax(32px, 0.93fr) auto minmax(108px, 1.32fr) auto;
 }
 .hero-copy.wrap {
+  grid-row: 2;
   width: 100%;
   text-align: center;
   margin: auto;
 }
-.hero h1 {
-  font: 800 clamp(4rem, 11vw, 10.5rem)/0.96 var(--display);
-  letter-spacing: -0.05em;
-  white-space: nowrap;
-  outline: 0;
-}
-.hero h1:lang(zh) {
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-}
-.han {
-  font-size: 0.9em;
-  letter-spacing: -0.04em;
-  vertical-align: 0.025em;
-}
-.comma {
-  display: inline-block;
-  width: 0.5em;
-  text-align: left;
-}
-.period {
-  display: inline-block;
-  font-size: 0.65em;
-  width: 0.36em;
-  text-align: left;
-  letter-spacing: 0;
-}
-.hero h1:lang(en) {
-  font-size: clamp(4rem, 12.2vw, 12rem);
-}
 .hero-copy p {
-  margin: clamp(24px, 3.6svh, 44px) auto 0;
+  margin: clamp(21px, 3.4svh, 44px) auto 0;
   font-size: clamp(22px, 2.06vw, 36px);
   font-weight: 450;
   line-height: 1.5;
@@ -168,8 +138,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(26px, 2.8vw, 48px);
-  margin-top: clamp(40px, 6.2svh, 74px);
+  gap: clamp(34px, 5.8vw, 108px);
+  margin-top: clamp(62px, 9svh, 118px);
 }
 .arrive h1 {
   animation: greeting 1.08s 0.55s var(--ease) both;
@@ -179,7 +149,7 @@
 }
 .arrive .actions,
 .arrive .skills,
-.arrive .scroll {
+.arrive .descent {
   animation: lift 0.72s 0.95s var(--ease) both;
 }
 .arrive .skills {
@@ -218,8 +188,8 @@
   display: block;
   position: relative;
   isolation: isolate;
-  width: clamp(202px, 15.6vw, 265px);
-  height: clamp(66px, 5vw, 84px);
+  width: clamp(214px, 17.5vw, 282px);
+  height: clamp(68px, 5.4vw, 88px);
   border-radius: 100px;
   font-weight: 600;
   font-size: clamp(18px, 1.4vw, 23px);
@@ -346,14 +316,8 @@
 }
 
 /* A staggered arc of monochrome tool stamps. */
-.skills,
-.scroll {
-  position: absolute;
-  bottom: var(--dock);
-  transform: translateY(50%);
-}
 .skills {
-  inset-inline: 0;
+  grid-row: 4;
   display: grid;
   justify-items: center;
   pointer-events: none;
@@ -480,54 +444,69 @@
 .tool:active .tile {
   transform: scale(0.94);
 }
-.scroll,
-.pause {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
+/* A single centered cue with seven rows of frosted glass dots. */
+.descent {
+  grid-row: 3;
+  place-self: center;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  opacity: 0.62;
+  color: var(--ink);
+  backdrop-filter: blur(12px);
+  background: color-mix(in srgb, var(--paper) 27%, transparent);
+  box-shadow:
+    inset 0 1px 2px #fff6,
+    0 4px 15px #193e3710;
+  transition:
+    opacity 0.25s,
+    scale 0.4s var(--ease);
 }
-.scroll {
-  left: var(--edge);
-  gap: 10px;
-  z-index: 1;
-  font:
-    600 11px/1 "Inter Variable",
-    sans-serif;
-  letter-spacing: 0.16em;
+.descent svg {
+  width: 36px;
+  height: 36px;
+  fill: currentColor;
+  filter: drop-shadow(0 1px 0 #ffffff75);
+  animation: guide 2.5s var(--ease) infinite;
 }
-.scroll svg {
-  animation: hint 2.7s infinite ease-in-out;
+.descent g {
+  animation: light-up 2.5s ease-in-out infinite;
 }
-@keyframes hint {
+.descent:is(:hover, :focus-visible) {
+  opacity: 1;
+  scale: 1.08;
+}
+.descent:active {
+  scale: 0.93;
+}
+@keyframes guide {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
   50% {
-    transform: translateY(5px);
+    transform: translateY(3px);
   }
 }
-.pause {
-  position: absolute;
-  right: var(--edge);
-  align-self: center;
-  width: 46px;
-  height: 46px;
-  border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
-  pointer-events: auto;
-  border-radius: 50%;
-  transition: background 0.3s;
+@keyframes light-up {
+  0%,
+  48%,
+  100% {
+    opacity: 0.65;
+  }
+  23% {
+    opacity: 1;
+  }
 }
-.pause:hover {
-  background: var(--cyan);
-  color: #0b111b;
-  border-color: transparent;
+.hero:has(.tool:hover) .descent {
+  opacity: 0.18;
 }
 .hero.asleep *,
-.hero:has(.skills[data-paused="true"]) :is(.float, .flow i, .scroll svg),
 .welcome[open] ~ .hero:not(.arrive) *,
 html[data-hidden] .welcome * {
   animation-play-state: paused;
-}
-.hero:has(.skills[data-paused="true"]) .flow i {
-  translate: none;
 }
 .cursor {
   position: fixed;
@@ -570,21 +549,9 @@ html[data-hidden] .welcome * {
 @media (max-width: 1000px) {
   .hero {
     --tile: 6.6vw;
-    --edge: 5vw;
   }
   .skills ul {
     gap: 1.8vw;
-  }
-  .scroll {
-    font-size: 0;
-    gap: 0;
-    width: 44px;
-  }
-  .hero h1 {
-    font-size: 13.2vw;
-  }
-  .hero h1:lang(en) {
-    font-size: 15vw;
   }
   .hero-copy p {
     font-size: clamp(18px, 2.75vw, 25px);
@@ -593,23 +560,24 @@ html[data-hidden] .welcome * {
     max-width: 85%;
   }
   .liquid {
-    width: clamp(164px, 23vw, 204px);
-    height: 60px;
+    width: clamp(174px, 25vw, 214px);
+    height: 64px;
     font-size: 17px;
   }
 }
 @media (max-width: 620px) {
   .hero {
-    --dock: clamp(95px, 16svh, 145px);
     --tile: 10.4vw;
-    padding: calc(var(--head) + 62px) 0 calc(var(--dock) + var(--tile) + 62px);
+    grid-template-rows: minmax(42px, 0.88fr) auto minmax(108px, 1.15fr) auto;
+    padding-bottom: clamp(44px, 10svh, 104px);
   }
-  .hero h1 {
-    font-size: 15.6vw;
-    letter-spacing: -0.05em;
+  .descent {
+    width: 52px;
+    height: 52px;
   }
-  .hero h1:lang(en) {
-    font-size: 18.1vw;
+  .descent svg {
+    width: 31px;
+    height: 31px;
   }
   .hero-copy p {
     margin-top: 25px;
@@ -619,13 +587,13 @@ html[data-hidden] .welcome * {
     max-width: 82%;
   }
   .actions {
-    gap: 4.4vw;
-    margin-top: 38px;
+    gap: 5vw;
+    margin-top: clamp(42px, 8.5svh, 88px);
   }
   .liquid {
-    width: 41.5vw;
+    width: 42vw;
     max-width: 192px;
-    height: 55px;
+    height: 57px;
     font-size: clamp(15px, 4.1vw, 18px);
   }
   .capsule > span {
@@ -639,18 +607,6 @@ html[data-hidden] .welcome * {
   }
   .tool > span {
     display: none;
-  }
-  .scroll {
-    font-size: 10px;
-    gap: 6px;
-    width: auto;
-    bottom: 39px;
-  }
-  .pause {
-    top: calc(50% + var(--dock) - 39px);
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
   }
   .flow i {
     width: 147%;
@@ -669,25 +625,28 @@ html[data-hidden] .welcome * {
     left: -78%;
   }
 }
-@media (max-height: 740px) and (min-width: 621px) {
+@media (max-height: 878px) and (min-width: 621px) {
   .hero {
     --tile: clamp(48px, 8.5svh, 74px);
-    --dock: 72px;
-    padding-top: 100px;
-    padding-bottom: 190px;
-  }
-  .hero h1 {
-    font-size: min(11vw, 20vh);
-  }
-  .hero h1:lang(en) {
-    font-size: min(12.2vw, 22vh);
+    padding-bottom: 38px;
+    grid-template-rows: minmax(20px, 1fr) auto minmax(90px, 1.45fr) auto;
   }
   .actions {
-    margin-top: 30px;
+    margin-top: clamp(36px, 7svh, 58px);
+  }
+  .liquid {
+    height: 64px;
+  }
+  .descent {
+    width: 49px;
+    height: 49px;
+  }
+  .descent svg {
+    width: 29px;
+    height: 29px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pause,
   .cursor {
     display: none;
   }

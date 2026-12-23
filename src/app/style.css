@@ -1,3 +1,4 @@
+@import "./title.css";
 @import "./hero.css";
 @import "./welcome.css";
 
@@ -374,8 +375,12 @@ footer a {
   :root {
     --head: 84px;
   }
+  .brand {
+    gap: 10px;
+  }
   .brand > span {
-    display: none;
+    font-size: 12px;
+    padding-left: 10px;
   }
   .wrap {
     width: 89vw;
@@ -401,6 +406,43 @@ footer a {
   .row {
     padding: 34px 0;
     gap: 16px;
+  }
+}
+@media (min-width: 621px) and (max-width: 740px) {
+  nav {
+    position: static;
+    transform: none;
+    gap: 18px;
+    order: 1;
+  }
+  .switches {
+    order: 2;
+  }
+}
+@media (max-width: 440px) {
+  .mast.wrap {
+    width: 92vw;
+  }
+  .mast .brand {
+    gap: 6px;
+  }
+  .mast .brand > span {
+    padding-left: 6px;
+    font-size: clamp(10px, 3vw, 12px);
+    letter-spacing: 0;
+  }
+  .mast .switches {
+    gap: 3px;
+    font-size: 13px;
+  }
+  .mast .switches a {
+    gap: 4px;
+  }
+  .mast .theme {
+    margin: 0;
+  }
+  .mast .theme:before {
+    display: none;
   }
 }
 @media (max-width: 620px) {
