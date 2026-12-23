@@ -22,3 +22,6 @@ V2 若接 DeepSeek 等真实模型：新增服务端 /api/chat；ServerProvider 
 
 ## 动态架构补充
 IntroGate 仅首访会话激活（sessionStorage），等待关键资源或超时回退，提供 Skip 与 Enter，完成后卸载遮罩。全站 shell 挂载单个 Mascot/AskPanel 与共享会话 store；路由更换不重建角色，独立 Agent 页面复用会话。角色的浮动、hover、sleep、迁移以显式状态机实现，暂停定时器/动画帧于后台标签页，清理监听及资源。优先 CSS transforms、pointer events 和小型 Canvas；必要时使用 Motion/GSAP 任一，不强制同时依赖，WebGL 仅延迟加载、无支持时回退 CSS。用 rAF 合并 pointermove 更新，不每帧触发 React 全树渲染。保留原生滚动、原生触摸/输入；focus management、Escape、reduced motion 必须通过测试。开发中不调用真实 API。
+
+## Liquid Fill 组件实现 (v1.2)
+建议独立 LiquidFill 组件，CSS 自定义属性控制液位，局部 SVG mask/clip 或等效 CSS/Canvas 绘制波面（不依赖外部素材）；可溢出液滴用独立绝对定位装饰层，组件外层保留稳定命中区。pointerenter/leave、focus/blur 与触控反馈共享状态；快速进出连续反向过渡；仅必要时 rAF 更新，离开视口/后台停止。图层层级：容器、液体、文字/图标、溅滴装饰，确保信息可读，装饰不拦截事件。背景用大尺度多层径向渐变与可控微颗粒，不复制 Antigravity 页面。角色以可替换资源映射实现，最终资产待本人提供，不写死旧形象。
