@@ -2,16 +2,17 @@
 
 ## P0 — usable MVP
 - [ ] 初始化工程、依赖与锁文件、lint/typecheck/build 命令；确认静态输出部署策略。
-- [ ] 双主题 CSS token，默认浅色；双语 route、翻译数据、语言/主题控件。
+- [ ] 双主题 CSS token，默认浅色（白/冰蓝扩散光场与高饱和交互色）；双语 route、翻译数据、语言/主题控件。
 - [ ] 首页 Hero + 3 个旗舰项目 + 实验作品 + About；全部链接可用。
 - [ ] 案例模板和 5 个详情路由，状态、角色、局限和素材占位准确。
 - [ ] Ask Ain 悬浮面板 + 独立 Agent 页 + 共用本地 FAQ provider/会话；明确 demo，无网络模型调用。
-- [ ] 实现原创小幽灵分层和 float/sleep/hover/open/fly-to-dock 状态，桌面/手机/键盘可用。
+- [ ] 先实现小幽灵可替换资产接口和 float/sleep/hover/open/fly-to-dock 状态；视觉等待本人 Gemini 定稿，不复用旧稿。
 - [ ] 初访开场进度、进入/跳过、横向揭幕与角色飞行；失败回退且同会话不重播。
 - [ ] 响应式、键盘、触屏、reduced motion，移动端不横向溢出。
 - [ ] lint/typecheck/build；运行核心导航和问答测试；记录 360/768/1440 截图。
 
 ## P1 — polish & content insertion
+- [ ] 实现高饱和 Liquid Fill：透明→液面上涨→少量溅滴→离开回落；检查快速重入、键盘、触控、对比度、点击与减弱动效。
 - [ ] 本人提供屏纸定稿素材、Journey/FitCheck 后续材料、知乎与 AIGC 授权媒体；按内容数据结构替换。
 - [ ] 案例图文节奏、图像裁切、磁吸光标、组件物理响应、滚动叠层、Hero 可玩组件；移动/减少动态回退。
 - [ ] SEO metadata、社交分享图（授权素材）、404、外链安全、新标签页说明。
