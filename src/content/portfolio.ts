@@ -3,14 +3,14 @@ export type Locale = (typeof locales)[number];
 export type Route = { params: Promise<{ locale: Locale }> };
 export const siteName = "张雪滢 · Camille";
 export const tools = [
-  "Codex",
-  "Trae",
-  "dsh",
   "Figma",
   "Photoshop",
   "Illustrator",
   "Processing",
-];
+  "Codex",
+  "Trae",
+  "dsh",
+] as const;
 
 export const copy = {
   zh: {
@@ -21,8 +21,10 @@ export const copy = {
     menu: "菜单",
     intro: "我关注 AI 产品与交互体验。",
     view: "看作品",
-    pause: "暂停滚动",
-    play: "继续滚动",
+    tools: "创作工具",
+    unlock: "滑动或点击进入",
+    pause: "暂停动效",
+    play: "继续动效",
     back: "返回作品",
     full: "完整介绍",
     read: "查看作品",
@@ -49,8 +51,10 @@ export const copy = {
     menu: "Menu",
     intro: "I focus on AI products and interaction experiences.",
     view: "View work",
-    pause: "Pause scrolling",
-    play: "Resume scrolling",
+    tools: "Tools",
+    unlock: "Slide or click to enter",
+    pause: "Pause motion",
+    play: "Resume motion",
     back: "Back to work",
     full: "More about me",
     read: "View project",

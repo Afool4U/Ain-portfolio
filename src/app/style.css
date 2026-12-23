@@ -1,10 +1,11 @@
 @import "./hero.css";
+@import "./welcome.css";
 
 :root {
   --paper: #fff;
-  --ink: #10151c;
-  --muted: #485360;
-  --rule: #17273729;
+  --ink: #111312;
+  --muted: #515553;
+  --rule: #13171629;
   --blank: #f1f1f1;
   --cyan: #00e2f7;
   --orange: #ff8a28;
@@ -15,11 +16,11 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --paper: #090e14;
-  --ink: #f5f9fe;
-  --muted: #bcc4cd;
+  --paper: #080909;
+  --ink: #f7f8f7;
+  --muted: #bec4c1;
   --rule: #ffffff36;
-  --blank: #202123;
+  --blank: #212222;
   color-scheme: dark;
 }
 * {
@@ -71,7 +72,7 @@ button {
 a:focus-visible,
 button:focus-visible,
 iframe:focus-visible {
-  outline: 3px solid #0086a3;
+  outline: 3px solid #00777c;
   outline-offset: 4px;
 }
 :root[data-theme="dark"] :focus-visible {
@@ -202,7 +203,7 @@ nav a:is(:hover, :focus-visible)::after {
   gap: 6%;
 }
 .feature {
-  min-height: min(92svh, 1000px);
+  min-height: min(100svh, 1080px);
   padding: 84px 0;
 }
 .feature:nth-child(2n) {
@@ -249,6 +250,7 @@ h2 {
   font-size: clamp(40px, 5vw, 76px);
 }
 .feature h2 {
+  overflow-wrap: anywhere;
   margin: 22px 0;
 }
 .feature p,
@@ -421,7 +423,7 @@ footer a {
     width: 100%;
     background: var(--paper);
     padding: 12px 24px;
-    box-shadow: 0 10px 30px #0a253415;
+    box-shadow: 0 10px 30px #0a1c1815;
     border: 1px solid var(--rule);
     border-radius: 16px;
   }

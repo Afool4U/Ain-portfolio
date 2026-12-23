@@ -36,18 +36,3 @@ export function Icon({
     </svg>
   );
 }
-export function Spark() {
-  return (
-    <svg className="spark" viewBox="0 0 48 48" aria-hidden="true">
-      {Array.from({ length: 6 }, (_, i) => (
-        <path
-          key={i}
-          transform={`rotate(${i * 30 + 12} 24 24)`}
-          d="M24 0v48"
-          stroke="currentColor"
-          strokeWidth="5"
-        />
-      ))}
-    </svg>
-  );
-}

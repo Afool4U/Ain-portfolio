@@ -1,111 +1,141 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { Icon, Spark } from "./Icon";
-import { copy, tools, type Locale } from "@/content/portfolio";
 
-export function Skills({ locale }: { locale: Locale }) {
-  const [paused, setPaused] = useState(false);
-  const t = copy[locale];
-  return (
-    <div className="skills" data-paused={paused}>
-      <div className="rail">
-        {[0, 1, 2].map((n) => (
-          <ul key={n} aria-hidden={n > 0}>
-            {tools.map((tool) => (
-              <li key={tool}>
-                <Spark />
-                {tool}
-              </li>
-            ))}
-          </ul>
-        ))}
-      </div>
-      <button
-        onClick={() => setPaused(!paused)}
-        aria-label={paused ? t.play : t.pause}
-      >
-        <Icon name={paused ? "play" : "pause"} size={18} />
-      </button>
-    </div>
-  );
-}
+import { useEffect, useRef } from "react";
 
-export function Welcome({ locale }: { locale: Locale }) {
-  const ref = useRef<HTMLDialogElement>(null);
+export default function Motion() {
+  const ring = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const dialog = ref.current!;
+    const cursor = ring.current!;
     const hero = document.querySelector<HTMLElement>(".hero")!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const fine = matchMedia("(hover:hover) and (pointer:fine)");
-    let visible = true;
-    function update() {
-      hero.classList.toggle("asleep", document.hidden || !visible);
+    const pointer = matchMedia("(hover: hover) and (pointer: fine)");
+    let frame = 0,
+      visible = true;
+    let point: { x: number; y: number } | null = null;
+    let target: HTMLElement | null = null;
+    function release() {
+      target?.style.removeProperty("--mx");
+      target?.style.removeProperty("--my");
+      target = null;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    });
-    observer.observe(hero);
-    document.addEventListener("visibilitychange", update);
-    let frame = 0;
+    function hide() {
+      cancelAnimationFrame(frame);
+      point = null;
+      cursor.hidden = true;
+      release();
+    }
+    function sync() {
+      document.documentElement.toggleAttribute("data-hidden", document.hidden);
+      hero.classList.toggle("asleep", !visible || document.hidden);
+      if (reduced.matches) hero.classList.remove("arrive");
+      if (document.hidden || reduced.matches || !pointer.matches) hide();
+    }
     function move(e: PointerEvent) {
-      if (!visible || reduced.matches || !fine.matches || document.hidden)
+      if (
+        e.pointerType !== "mouse" ||
+        !pointer.matches ||
+        reduced.matches ||
+        document.hidden
+      )
         return;
+      point = { x: e.clientX, y: e.clientY };
+      update();
+    }
+    // Scrolling can change the target even when the pointer hasn't moved.
+    function update() {
+      if (!point) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        hero.style.setProperty(
-          "--dx",
-          (e.clientX / innerWidth - 0.5) * 14 + "px",
-        );
-        hero.style.setProperty(
-          "--dy",
-          (e.clientY / innerHeight - 0.5) * 10 + "px",
-        );
+        if (!point) return;
+        const element = document.elementFromPoint(point.x, point.y);
+        if (!element || element.closest("dialog, input, textarea, iframe"))
+          return hide();
+        const active = element.closest<HTMLElement>("a,button,.tool");
+        if (target !== active) release();
+        target = active;
+        let x = point.x,
+          y = point.y;
+        const label = active?.dataset.cursor || "";
+        if (active && !label) {
+          const rect = active.getBoundingClientRect();
+          const dx = x - rect.left - rect.width / 2,
+            dy = y - rect.top - rect.height / 2;
+          const mx = Math.max(-6, Math.min(6, dx * 0.14));
+          const my = Math.max(-5, Math.min(5, dy * 0.18));
+          active.style.setProperty("--mx", mx + "px");
+          active.style.setProperty("--my", my + "px");
+          x -= mx;
+          y -= my;
+        }
+        if (visible && !hero.querySelector("[data-paused=true]")) {
+          hero.style.setProperty(
+            "--px",
+            (point.x / innerWidth - 0.5) * 38 + "px",
+          );
+          hero.style.setProperty(
+            "--py",
+            (point.y / innerHeight - 0.5) * 28 + "px",
+          );
+        }
+        cursor.hidden = false;
+        cursor.style.transform = `translate3d(${x}px,${y}px,0)`;
+        cursor.dataset.mode = label ? "label" : active ? "hover" : "idle";
+        if (cursor.firstElementChild?.textContent !== label)
+          cursor.firstElementChild!.textContent = label;
       });
     }
-    hero.addEventListener("pointermove", move);
-    let timer: number | undefined;
-    let introFrame = 0;
-    try {
-      if (
-        !sessionStorage.getItem("ain.seen") &&
-        !location.hash &&
-        !scrollY &&
-        !reduced.matches
-      ) {
-        introFrame = requestAnimationFrame(() => {
-          dialog.showModal();
-          try {
-            sessionStorage.setItem("ain.seen", "1");
-          } catch {
-            /* Private browsing may restrict storage. */
-          }
-          timer = window.setTimeout(() => dialog.close(), 1050);
-        });
-      }
-    } catch {
-      dialog.close();
-    }
+    const viewport = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    viewport.observe(hero);
+    const reveal = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          reveal.unobserve(target);
+          if (reduced.matches || target.matches(":focus-within,:target"))
+            continue;
+          target.animate(
+            [
+              { opacity: 0, transform: "translateY(46px)" },
+              { opacity: 1, transform: "none" },
+            ],
+            { duration: 780, easing: "cubic-bezier(.2,.8,.18,1)" },
+          );
+        }
+      },
+      { rootMargin: "0px 0px -5%" },
+    );
+    document
+      .querySelectorAll(".feature, .chapter")
+      .forEach((node) => reveal.observe(node));
+    document.addEventListener("visibilitychange", sync);
+    document.addEventListener("pointermove", move);
+    document.documentElement.addEventListener("pointerleave", hide);
+    window.addEventListener("blur", hide);
+    window.addEventListener("scroll", update);
+    document.addEventListener("keydown", hide);
+    reduced.addEventListener("change", sync);
+    pointer.addEventListener("change", sync);
     return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", update);
-      hero.removeEventListener("pointermove", move);
-      cancelAnimationFrame(frame);
-      cancelAnimationFrame(introFrame);
-      clearTimeout(timer);
-      dialog.close();
+      hide();
+      viewport.disconnect();
+      delete document.documentElement.dataset.hidden;
+      reveal.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      document.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", hide);
+      window.removeEventListener("blur", hide);
+      window.removeEventListener("scroll", update);
+      document.removeEventListener("keydown", hide);
+      reduced.removeEventListener("change", sync);
+      pointer.removeEventListener("change", sync);
     };
   }, []);
   return (
-    <dialog ref={ref} className="welcome" aria-label="Ain">
-      <b>
-        Ain<span>.</span>
-      </b>
-      <div />
-      <button onClick={() => ref.current?.close()}>
-        {copy[locale].skipIntro}
-        <Icon name="arrow" size={16} />
-      </button>
-    </dialog>
+    <div ref={ring} className="cursor" hidden aria-hidden="true">
+      <span />
+    </div>
   );
 }

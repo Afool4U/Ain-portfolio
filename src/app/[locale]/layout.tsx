@@ -32,7 +32,13 @@ export default async function Layout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("ain.theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}`,
+            __html: `try {
+              if (localStorage.getItem("ain.theme") === "dark") document.documentElement.dataset.theme = "dark";
+              if (/^[/](zh|en)[/]?$/.test(location.pathname) && !location.hash &&
+                  !sessionStorage.getItem("ain.seen") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.documentElement.dataset.intro = "pending";
+              }
+            } catch {}`,
           }}
         />
       </head>

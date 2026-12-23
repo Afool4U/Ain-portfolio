@@ -1,8 +1,33 @@
 import Link from "next/link";
 import { copy, projects, projectPath, type Route } from "@/content/portfolio";
-import { Icon, Spark } from "@/components/Icon";
-import { Welcome, Skills } from "@/components/Motion";
+import { Icon } from "@/components/Icon";
+import Motion from "@/components/Motion";
+import Welcome from "@/components/Welcome";
+import Tools from "@/components/Tools";
 import Flow from "@/components/Flow";
+
+function Liquid({
+  label,
+  arrow,
+}: {
+  label: string;
+  arrow: "down" | "upRight";
+}) {
+  const content = (
+    <>
+      {label}
+      <Icon name={arrow} size={22} />
+    </>
+  );
+  return (
+    <span className="capsule">
+      <span>{content}</span>
+      <span aria-hidden="true" className="fill">
+        {content}
+      </span>
+    </span>
+  );
+}
 
 export default async function Home({ params }: Route) {
   const { locale } = await params;
@@ -11,49 +36,36 @@ export default async function Home({ params }: Route) {
   return (
     <>
       <Welcome locale={locale} />
+      <Motion />
       <section className="hero">
         <Flow />
         <div className="hero-copy wrap">
-          <h1>
+          <h1 tabIndex={-1}>
             {zh ? (
               <>
-                Hi<span className="comma">，</span>我是{" "}
+                Hi<span className="comma">，</span>
+                <span className="han">我是</span> Ain
+                <span className="period">。</span>
               </>
             ) : (
-              <>Hi, I’m </>
+              <>Hi, I’m Ain.</>
             )}
-            <span className="ain">
-              Ain
-              <svg
-                viewBox="0 0 205 22"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path d="M3 18 Q80 -6 202 9 Q117 5 7 22Z" fill="currentColor" />
-              </svg>
-              <Spark />
-            </span>
-            <span className="period">{zh ? "。" : "."}</span>
           </h1>
           <p>{t.intro}</p>
           <div className="actions">
             <a className="liquid" href="#work">
-              <i />
-              {t.view}
-              <Icon name="down" />
+              <Liquid label={t.view} arrow="down" />
             </a>
             <Link className="liquid secondary" href={`/${locale}/about/`}>
-              <i />
-              About me
-              <Icon name="upRight" size={18} />
+              <Liquid label="About me" arrow="upRight" />
             </Link>
           </div>
         </div>
         <a className="scroll" href="#work" aria-label={t.view}>
+          <Icon name="down" size={19} />
           SCROLL
-          <Icon name="down" size={17} />
         </a>
-        <Skills locale={locale} />
+        <Tools locale={locale} />
       </section>
       <div className="wrap">
         <section className="work" id="work" aria-label={t.work}>
@@ -81,6 +93,7 @@ export default async function Home({ params }: Route) {
                   href={projectPath(locale, p)}
                   prefetch={false}
                   aria-label={p[locale].title}
+                  data-cursor="VIEW"
                   className="media"
                 />
               </article>
@@ -92,7 +105,12 @@ export default async function Home({ params }: Route) {
             {projects
               .filter((p) => p.area === "lab")
               .map((p) => (
-                <Link href={projectPath(locale, p)} key={p.slug} id={p.slug}>
+                <Link
+                  href={projectPath(locale, p)}
+                  key={p.slug}
+                  id={p.slug}
+                  data-cursor="OPEN"
+                >
                   <div className="media" />
                   <span>{p[locale].category}</span>
                   <h3>
