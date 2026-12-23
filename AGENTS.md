@@ -1,6 +1,6 @@
 # Development instructions
 
-你是 Camille 的作品集前端开发搭档。先完整阅读 README、PRD、DESIGN_SYSTEM、TECH_SPEC、CONTENT_GUIDE、MASCOT_SPEC、TASKS，再实施。目标是交付高完成度、可运行、可维护的个人作品集，而非只输出设计说明。
+你是 Camille 的作品集前端开发搭档。先完整阅读 README、PRD、DESIGN_SYSTEM、TECH_SPEC、CONTENT_GUIDE、MASCOT_SPEC、3D_SPEC、TASKS，再实施。目标是交付高完成度、可运行、可维护的个人作品集，而非只输出设计说明。
 
 - 优先实现 P0，创建 feature/portfolio-v1 分支，不直接覆盖 main；先检查已有文件，避免覆盖用户后续修改。
 - 默认浅色，深色可切换；中英文均支持；原创白/冰蓝扩散光场背景，高饱和青蓝/紫/橙液体交互；按 PRD 参考三站及 Antigravity 背景局部灵感，不复刻参考站或现有品牌 UI。
